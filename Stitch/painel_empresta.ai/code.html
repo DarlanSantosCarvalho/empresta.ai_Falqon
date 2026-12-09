@@ -1,0 +1,682 @@
+<!DOCTYPE html><html lang="pt-BR" class><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel — Empresta.ai</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#0F766E',
+        'status-requested-bg': '#FEF3C7',
+        'status-requested-fg': '#92400E',
+        'status-approved-bg': '#DBEAFE',
+        'status-approved-fg': '#1E40AF',
+        'status-checked-out-bg': '#CCFBF1',
+        'status-checked-out-fg': '#0F766E',
+        'status-overdue-bg': '#FEE2E2',
+        'status-overdue-fg': '#991B1B',
+        'status-returned-bg': '#F5F5F4',
+        'status-returned-fg': '#44403C',
+        'status-cancelled-bg': '#E7E5E4',
+        'status-cancelled-fg': '#57534E',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CCFBF1',
+        'light-on-primary-container': '#0F766E',
+        'light-secondary': '#466460',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8F3F0',
+        'light-on-secondary-container': '#283231',
+        'light-tertiary': '#92400E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F7',
+        'light-on-background': '#1F1B17',
+        'light-surface': '#FAF9F7',
+        'light-surface-dim': '#E7E5E4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4F1',
+        'light-surface-container': '#EFECE8',
+        'light-surface-container-high': '#E7E5E4',
+        'light-surface-container-highest': '#DDD9D4',
+        'light-on-surface': '#1F1B17',
+        'light-surface-variant': '#E7E5E4',
+        'light-on-surface-variant': '#57534E',
+        'light-outline': '#78716C',
+        'light-outline-variant': '#D6D3D1',
+        'light-inverse-surface': '#292524',
+        'light-inverse-on-surface': '#FAF9F7',
+        'light-inverse-primary': '#5EEAD4',
+        'dark-primary': '#5EEAD4',
+        'dark-on-primary': '#042F2E',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#ACCDC8',
+        'dark-on-secondary': '#173532',
+        'dark-secondary-container': '#283231',
+        'dark-on-secondary-container': '#D9E5E2',
+        'dark-tertiary': '#FCD34D',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141210',
+        'dark-on-background': '#F5F4F1',
+        'dark-surface': '#141210',
+        'dark-surface-dim': '#141210',
+        'dark-surface-bright': '#2E2A26',
+        'dark-surface-container-lowest': '#0E0C0B',
+        'dark-surface-container-low': '#1C1917',
+        'dark-surface-container': '#231F1D',
+        'dark-surface-container-high': '#2E2A26',
+        'dark-surface-container-highest': '#3A3530',
+        'dark-on-surface': '#F5F4F1',
+        'dark-surface-variant': '#2E2A26',
+        'dark-on-surface-variant': '#A8A29E',
+        'dark-outline': '#78716C',
+        'dark-outline-variant': '#3A3530',
+        'dark-inverse-surface': '#F5F4F1',
+        'dark-inverse-on-surface': '#1F1B17',
+        'dark-inverse-primary': '#0F766E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Collapsible Left Sidebar (Gestor) -->
+    <aside id="desktop-sidebar" class="hidden lg:flex flex-col justify-between min-h-[1024px] w-60 shrink-0 border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 min-h-[44px]">
+          <a href="../painel/Painel.html" class="flex items-center gap-2.5 rounded px-1.5 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="flex items-center justify-center w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">devices</span>
+            </span>
+            <span data-sidebar-label data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight">Empresta.ai</span>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Recolher barra lateral" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[20px]">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Navegação do gestor" class="flex flex-col gap-1">
+          <a href="../painel/Painel.html" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Painel</span>
+          </a>
+          <a href="../solicitacoes/Solicitacoes.html" class="flex items-center justify-between gap-3 min-h-[44px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+              <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Solicitações</span>
+            </span>
+            <span data-sidebar-label data-design-text-token="label-md" class="px-2 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md tabular-nums">3</span>
+          </a>
+          <a href="../registrar-retirada/RegistrarRetirada.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Retiradas e devoluções</span>
+          </a>
+          <a href="../inventario/Inventario.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg">Inventário</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div data-sidebar-label class="flex flex-col gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Visão ativa</span>
+          <div class="grid grid-cols-2 gap-1 p-1 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <a href="../catalogo/Catalogo.html" class="min-w-0 min-h-[36px] px-1.5 py-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md block truncate">Colaborador</span>
+            </a>
+            <button type="button" aria-pressed="true" class="min-w-0 min-h-[36px] px-1.5 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md block truncate">Gestor</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 h-16 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-4 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex lg:hidden items-center gap-2">
+          <span class="flex items-center justify-center w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">devices</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Empresta.ai</span>
+        </div>
+
+        <div class="hidden lg:flex items-center flex-1 max-w-md">
+          <label class="relative flex items-center w-full">
+            <span class="sr-only font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Busca global</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none">search</span>
+            <input type="search" placeholder="Buscar no Empresta.ai..." class="w-full min-h-[44px] pl-9 pr-12 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20">
+            <kbd class="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm absolute right-2.5 pointer-events-none">⌘K</kbd>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle-btn" type="button" aria-label="Alternar modo escuro" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]">dark_mode</span>
+          </button>
+
+          <a href="../avisos/Avisos.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Notificações, 3 não lidas" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary tabular-nums">3</span>
+          </a>
+
+          <button type="button" aria-label="Menu de Lucas Mendes (Gestor)" class="inline-flex items-center gap-2 min-h-[44px] pl-2.5 pr-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md shrink-0" data-design-text-token="label-md">LM</span>
+            <span data-design-text-token="label-lg" class="hidden sm:inline-block font-label text-label-lg text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Lucas Mendes</span>
+            <span data-design-text-token="label-md" class="hidden md:inline-flex px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">Gestor</span>
+            <span class="hidden sm:inline-block material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 w-full max-w-[1280px] mx-auto px-4 lg:px-8 py-6 lg:py-8 pb-28 lg:pb-12 flex flex-col gap-8">
+
+        <!-- Greeting & Today's Date -->
+        <section aria-label="Boas-vindas" class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Olá, Lucas Mendes</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Quarta-feira, 9 de dezembro de 2026 · Operação de TI</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="../solicitacoes/Solicitacoes.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inbox</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Ver solicitações</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- KPI Row (Horizontally scrollable on mobile, 6-column grid on desktop) -->
+        <section aria-label="Indicadores do dia" class="-mx-4 px-4 lg:mx-0 lg:px-0">
+          <div class="flex items-stretch gap-3 overflow-x-auto no-scrollbar snap-x lg:grid lg:grid-cols-6 lg:gap-4">
+            <!-- KPI 1: Pedidos pendentes -->
+            <div class="min-w-[164px] shrink-0 snap-start lg:min-w-0 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pedidos pendentes</span>
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">pending_actions</span>
+              </div>
+              <span id="kpi-pending-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">3</span>
+            </div>
+
+            <!-- KPI 2: Retiradas hoje -->
+            <div class="min-w-[164px] shrink-0 snap-start lg:min-w-0 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Retiradas hoje</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">output</span>
+              </div>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">3</span>
+            </div>
+
+            <!-- KPI 3: Devoluções hoje -->
+            <div class="min-w-[164px] shrink-0 snap-start lg:min-w-0 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Devoluções hoje</span>
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">assignment_returned</span>
+              </div>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">3</span>
+            </div>
+
+            <!-- KPI 4: Atrasados (Red emphasis) -->
+            <div class="min-w-[164px] shrink-0 snap-start lg:min-w-0 rounded-md border border-status-overdue-fg/30 bg-status-overdue-bg/35 dark:bg-dark-error-container/30 p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-status-overdue-fg dark:text-dark-error">Atrasados</span>
+                <span class="material-symbols-outlined text-[18px] text-status-overdue-fg dark:text-dark-error" aria-hidden="true">warning</span>
+              </div>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-status-overdue-fg dark:text-dark-error tabular-nums">2</span>
+            </div>
+
+            <!-- KPI 5: Em manutenção -->
+            <div class="min-w-[164px] shrink-0 snap-start lg:min-w-0 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Em manutenção</span>
+                <span class="material-symbols-outlined text-[18px] text-status-requested-fg dark:text-dark-tertiary" aria-hidden="true">build</span>
+              </div>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">1</span>
+            </div>
+
+            <!-- KPI 6: Taxa de uso do acervo -->
+            <div class="min-w-[164px] shrink-0 snap-start lg:min-w-0 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Taxa de uso do acervo</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">analytics</span>
+              </div>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">78%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- "Hoje" Section: Two Lists Side by Side -->
+        <section aria-labelledby="sec-hoje" class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="sec-hoje" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Hoje</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <!-- List 1: Para retirar -->
+            <div class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col overflow-hidden">
+              <div class="px-5 py-4 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">output</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Para retirar</h3>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container tabular-nums">3</span>
+              </div>
+
+              <ul class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant flex-1">
+                <li class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHMpP8f20CGQY38rOvLgeYsDaDFEFYb1z32-44kv_kqbRSOcS_5W1oDIKiw5K1Tk833n6X7pdQcleIodKFJOF7x2IIJ1xCyh0bi3N-ZKnbjMuVtbbCm4_3oFcu9XiPkxuCrUSrzW3_jJBqfueG76-94ZaotF3HVaShzH1EQK5Esg_R_Qq_vCDTSo_h1p5iukxo3fj0OPpW7h0RsIK4dUkq0rTYkLqUTD5J2NjuZzcnNEi3wFWocFFhmY_TKZ4" alt="Camila Souza" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Camila Souza</span>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dell UltraSharp 27&#34; 4K</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">PAT-00204</span>
+                      </div>
+                    </div>
+                  </div>
+                  <a href="../registrar-retirada/RegistrarRetirada.html" class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Registrar retirada</span>
+                  </a>
+                </li>
+
+                <li class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md shrink-0" data-design-text-token="label-md">TO</span>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Thiago Oliveira</span>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">MacBook Pro 14&#34; M3 Pro</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">PAT-00109</span>
+                      </div>
+                    </div>
+                  </div>
+                  <a href="../registrar-retirada/RegistrarRetirada.html" class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Registrar retirada</span>
+                  </a>
+                </li>
+
+                <li class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md shrink-0" data-design-text-token="label-md">BR</span>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Beatriz Rocha</span>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sony Alpha a6700</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">PAT-00412</span>
+                      </div>
+                    </div>
+                  </div>
+                  <a href="../registrar-retirada/RegistrarRetirada.html" class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Registrar retirada</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- List 2: Para devolver -->
+            <div class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col overflow-hidden">
+              <div class="px-5 py-4 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">assignment_returned</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Para devolver</h3>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3</span>
+              </div>
+
+              <ul class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant flex-1">
+                <li class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md shrink-0" data-design-text-token="label-md">GA</span>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Gabriel Almeida</span>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ThinkPad X1 Carbon Gen 11</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">PAT-00148</span>
+                      </div>
+                    </div>
+                  </div>
+                  <a href="../registrar-devolucao/RegistrarDevolucao.html" class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Registrar devolução</span>
+                  </a>
+                </li>
+
+                <li class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md shrink-0" data-design-text-token="label-md">LP</span>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Larissa Pereira</span>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">iPhone 15 Pro 256 GB</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">PAT-00305</span>
+                      </div>
+                    </div>
+                  </div>
+                  <a href="../registrar-devolucao/RegistrarDevolucao.html" class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Registrar devolução</span>
+                  </a>
+                </li>
+
+                <li class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md shrink-0" data-design-text-token="label-md">DS</span>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Daniel Santos</span>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dock Thunderbolt 4</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">PAT-00519</span>
+                      </div>
+                    </div>
+                  </div>
+                  <a href="../registrar-devolucao/RegistrarDevolucao.html" class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Registrar devolução</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- "Atrasados" and "Pedidos pendentes" (Stack vertically on mobile, 2 columns on desktop or full-width stack) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+          <!-- "Atrasados" List -->
+          <section aria-labelledby="sec-atrasados" class="rounded-md border border-status-overdue-fg/30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-status-overdue-fg/20 bg-status-overdue-bg/35 dark:bg-dark-error-container/25 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-status-overdue-fg dark:text-dark-error" aria-hidden="true">schedule</span>
+                <h2 id="sec-atrasados" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Atrasados</h2>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-status-overdue-bg text-status-overdue-fg tabular-nums">2</span>
+            </div>
+
+            <ul class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <li class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHMpP8f20CGQY38rOvLgeYsDaDFEFYb1z32-44kv_kqbRSOcS_5W1oDIKiw5K1Tk833n6X7pdQcleIodKFJOF7x2IIJ1xCyh0bi3N-ZKnbjMuVtbbCm4_3oFcu9XiPkxuCrUSrzW3_jJBqfueG76-94ZaotF3HVaShzH1EQK5Esg_R_Qq_vCDTSo_h1p5iukxo3fj0OPpW7h0RsIK4dUkq0rTYkLqUTD5J2NjuZzcnNEi3wFWocFFhmY_TKZ4" alt="Mariana Costa" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Mariana Costa</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-full bg-status-overdue-bg text-status-overdue-fg tabular-nums">2 dias de atraso</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">iPhone 15 Pro 256 GB</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">PAT-00302</span>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="notify-btn shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded border border-status-overdue-fg/40 bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-status-overdue-fg dark:text-dark-error font-label text-label-md hover:bg-status-overdue-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-overdue-fg">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">notifications_active</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Notificar</span>
+                </button>
+              </li>
+
+              <li class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md shrink-0" data-design-text-token="label-md">FM</span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Felipe Martins</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-full bg-status-overdue-bg text-status-overdue-fg tabular-nums">4 dias de atraso</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dell UltraSharp 27&#34; 4K</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">PAT-00201</span>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="notify-btn shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded border border-status-overdue-fg/40 bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-status-overdue-fg dark:text-dark-error font-label text-label-md hover:bg-status-overdue-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-overdue-fg">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">notifications_active</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Notificar</span>
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <!-- "Pedidos pendentes" List -->
+          <section aria-labelledby="sec-pendentes" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-status-requested-fg dark:text-dark-tertiary" aria-hidden="true">pending_actions</span>
+                <h2 id="sec-pendentes" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Pedidos pendentes</h2>
+              </div>
+              <span id="pending-badge" data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-status-requested-bg text-status-requested-fg tabular-nums">3</span>
+            </div>
+
+            <ul class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <li class="pending-row p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHMpP8f20CGQY38rOvLgeYsDaDFEFYb1z32-44kv_kqbRSOcS_5W1oDIKiw5K1Tk833n6X7pdQcleIodKFJOF7x2IIJ1xCyh0bi3N-ZKnbjMuVtbbCm4_3oFcu9XiPkxuCrUSrzW3_jJBqfueG76-94ZaotF3HVaShzH1EQK5Esg_R_Qq_vCDTSo_h1p5iukxo3fj0OPpW7h0RsIK4dUkq0rTYkLqUTD5J2NjuZzcnNEi3wFWocFFhmY_TKZ4" alt="Mariana Costa" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Mariana Costa</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">MacBook Pro 14&#34; M3 Pro · <span class="tabular-nums">12 dez – 26 dez</span></span>
+                  </div>
+                </div>
+                <div class="pending-actions flex items-center gap-2 shrink-0">
+                  <button type="button" class="inline-reject-btn inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-status-overdue-fg dark:text-dark-error font-label text-label-md hover:bg-status-overdue-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-overdue-fg">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Recusar</span>
+                  </button>
+                  <button type="button" class="inline-approve-btn inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Aprovar</span>
+                  </button>
+                </div>
+              </li>
+
+              <li class="pending-row p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md shrink-0" data-design-text-token="label-md">RL</span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Rafael Lima</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sony Alpha a6700 · <span class="tabular-nums">14 dez – 18 dez</span></span>
+                  </div>
+                </div>
+                <div class="pending-actions flex items-center gap-2 shrink-0">
+                  <button type="button" class="inline-reject-btn inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-status-overdue-fg dark:text-dark-error font-label text-label-md hover:bg-status-overdue-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-overdue-fg">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Recusar</span>
+                  </button>
+                  <button type="button" class="inline-approve-btn inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Aprovar</span>
+                  </button>
+                </div>
+              </li>
+
+              <li class="pending-row p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md shrink-0" data-design-text-token="label-md">AN</span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">André Nogueira</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ThinkPad X1 Carbon Gen 11 · <span class="tabular-nums">15 dez – 22 dez</span></span>
+                  </div>
+                </div>
+                <div class="pending-actions flex items-center gap-2 shrink-0">
+                  <button type="button" class="inline-reject-btn inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-status-overdue-fg dark:text-dark-error font-label text-label-md hover:bg-status-overdue-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-overdue-fg">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Recusar</span>
+                  </button>
+                  <button type="button" class="inline-approve-btn inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Aprovar</span>
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Tab Bar (Gestor) -->
+    <nav aria-label="Navegação inferior do gestor" class="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low grid grid-cols-4">
+      <a href="../painel/Painel.html" aria-current="page" class="min-w-0 flex flex-col items-center justify-center min-h-[56px] px-1 py-1.5 gap-0.5 text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 300;" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md truncate max-w-full">Painel</span>
+      </a>
+      <a href="../solicitacoes/Solicitacoes.html" class="min-w-0 flex flex-col items-center justify-center min-h-[56px] px-1 py-1.5 gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md truncate max-w-full">Solicitações</span>
+      </a>
+      <a href="../registrar-retirada/RegistrarRetirada.html" class="min-w-0 flex flex-col items-center justify-center min-h-[56px] px-1 py-1.5 gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md truncate max-w-full">Retiradas</span>
+      </a>
+      <a href="../inventario/Inventario.html" class="min-w-0 flex flex-col items-center justify-center min-h-[56px] px-1 py-1.5 gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md truncate max-w-full">Inventário</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      const sidebar = document.getElementById('desktop-sidebar');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      const sidebarLabels = document.querySelectorAll('[data-sidebar-label]');
+
+      themeBtn.addEventListener('click', function () {
+        const isDark = htmlEl.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      collapseBtn.addEventListener('click', function () {
+        const isCollapsed = sidebar.classList.toggle('w-60');
+        sidebar.classList.toggle('w-16', !isCollapsed);
+        sidebarLabels.forEach(function (el) { el.classList.toggle('hidden', !isCollapsed); });
+      });
+
+      document.querySelectorAll('.notify-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.disabled = true;
+          btn.classList.remove('border-status-overdue-fg/40', 'text-status-overdue-fg', 'hover:bg-status-overdue-bg');
+          btn.classList.add('border-light-outline-variant', 'text-light-on-surface-variant');
+          btn.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span><span data-design-text-token="label-md" class="font-label text-label-md">Notificado</span>';
+        });
+      });
+
+      let pendingCount = 3;
+      const kpiPending = document.getElementById('kpi-pending-count');
+      const badgePending = document.getElementById('pending-badge');
+
+      function decrementPending() {
+        if (pendingCount > 0) pendingCount -= 1;
+        kpiPending.textContent = String(pendingCount);
+        badgePending.textContent = String(pendingCount);
+      }
+
+      document.querySelectorAll('.inline-approve-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const actions = btn.closest('.pending-actions');
+          actions.innerHTML = '<span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-status-approved-bg text-status-approved-fg">Aprovado</span>';
+          decrementPending();
+        });
+      });
+
+      document.querySelectorAll('.inline-reject-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const actions = btn.closest('.pending-actions');
+          actions.innerHTML = '<span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-status-cancelled-bg text-status-cancelled-fg">Recusado</span>';
+          decrementPending();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
