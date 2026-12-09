@@ -7,12 +7,14 @@ Especificação completa em [`docs/escopo.md`](docs/escopo.md).
 ## Visão geral
 
 **Colaborador**
+
 - `/catalogo`: busca, filtro por categoria e "somente disponíveis".
 - `/catalogo/[id]`: especificações, calendário de 60 dias e pedido com validação na hora (prazo máximo, limite de 3 ativos, unidades livres no período). Se não houver unidade livre, oferece entrar na fila.
 - `/emprestimos`: ativos e histórico, com barra de prazo e cancelamento de pedidos ainda não retirados. `/emprestimos/[id]` mostra a linha do tempo e os checklists.
 - `/fila`, `/avisos`, `/perfil`.
 
 **Gestor** (`/gestor/*`, bloqueado para colaboradores)
+
 - Painel com indicadores e listas do dia (retirar, devolver, atrasados, pendentes).
 - Solicitações com análise em drawer e unidade sugerida; aprovação ou recusa com motivo.
 - Retiradas e devoluções; checklist de retirada com termo de responsabilidade; checklist de devolução comparando com a retirada, observação obrigatória em não conformidade e confirmação.
@@ -40,13 +42,13 @@ Outros comandos: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build
 
 Senha de todos: `empresta123`
 
-| Usuário | E-mail | Situação no seed |
-|---|---|---|
-| Gabriela Souza (gestora) | gestor@empresta.ai | Acesso à área de gestão |
-| Ana Ribeiro | ana@empresta.ai | Empréstimo em andamento, retirada para hoje, pedido pendente |
-| Bruno Almeida | bruno@empresta.ai | Empréstimo atrasado; no limite de ativos |
-| Carla Mendes | carla@empresta.ai | Devolução para hoje, devolução com ocorrência, na fila do ThinkPad |
-| Diego Santos | diego@empresta.ai | Histórico variado, na fila do ThinkPad |
+| Usuário                  | E-mail             | Situação no seed                                                   |
+| ------------------------ | ------------------ | ------------------------------------------------------------------ |
+| Gabriela Souza (gestora) | gestor@empresta.ai | Acesso à área de gestão                                            |
+| Ana Ribeiro              | ana@empresta.ai    | Empréstimo em andamento, retirada para hoje, pedido pendente       |
+| Bruno Almeida            | bruno@empresta.ai  | Empréstimo atrasado; no limite de ativos                           |
+| Carla Mendes             | carla@empresta.ai  | Devolução para hoje, devolução com ocorrência, na fila do ThinkPad |
+| Diego Santos             | diego@empresta.ai  | Histórico variado, na fila do ThinkPad                             |
 
 O seed gera datas relativas ao dia em que roda; rode-o de novo para "reiniciar" o cenário.
 
@@ -68,3 +70,52 @@ O seed gera datas relativas ao dia em que roda; rode-o de novo para "reiniciar" 
 - Upload de imagens: equipamentos usam uma URL de imagem e, sem ela, um ícone da categoria.
 - Lembretes automáticos agendados: o gestor envia o lembrete de atraso manualmente (no máximo um por dia).
 - Relatórios e exportação de dados.
+
+## Processo de desenvolvimento e consumo de tokens
+
+### Etapas
+
+1. **Planejamento (antes da gravação):** escopo, regras de negócio, modelo de dados,
+   prompts do Google Stitch e arquivos de instrução do agente foram elaborados em conversa
+   com o Claude (chat). Esse material está versionado no commit `4e739c8`, enviado ao
+   GitHub antes da primeira execução do agente:
+   - `docs/escopo.md`: especificação e critérios de aceite
+   - `CLAUDE.md`: convenções do projeto
+   - `.claude/skills/empresta-dominio/SKILL.md` e `.claude/skills/empresta-ui/SKILL.md`
+   - `prompts/prompt-inicial.md`: prompt de implementação
+   - `docs/design/`: design system e telas geradas no Google Stitch
+2. **Implementação:** Claude Code (Claude Opus 5.5) executou o prompt inicial em 5 fases,
+   com um commit por fase.
+3. **Validação:** testes manuais no navegador, com apoio do Claude in Chrome.
+4. **Refinamentos:** correções pontuais com o Claude Code, uma por commit.
+
+### Estratégia para economizar tokens
+
+- Especificação num arquivo (`docs/escopo.md`) lido uma vez, em vez de repetida em prompts.
+- `CLAUDE.md` curto, já que é carregado em toda requisição.
+- Regras e padrões visuais divididos em duas skills, carregadas só quando necessárias.
+- Telas como PNG (sem o HTML exportado) e instrução para abrir só a tela em implementação.
+- Prompt inicial com fases e execução autônoma, sem perguntas desnecessárias.
+
+### Consumo (Claude Code, sessão de implementação)
+
+| Métrica                                       | Valor                                |
+| --------------------------------------------- | ------------------------------------ |
+| Modelo principal                              | Claude Opus 5.5                      |
+| Requisições                                   | 138                                  |
+| Tokens de saída                               | 212,2 mil                            |
+| Tokens de entrada (novos + gravação de cache) | ~563 mil                             |
+| Tokens lidos do cache                         | 29,3 milhões (98% de aproveitamento) |
+| Duração                                       | 36 min (27 min de processamento)     |
+| Custo estimado                                | US$ 14,59                            |
+| Linhas                                        | +1.830 / −96                         |
+
+### Consumo (refinamentos)
+
+| Métrica         | Valor       |
+| --------------- | ----------- |
+| Tokens de saída | _preencher_ |
+| Custo estimado  | _preencher_ |
+
+> O planejamento e os testes no navegador foram feitos com o Claude (chat) e não entram
+> nos números acima, que medem apenas o Claude Code.
