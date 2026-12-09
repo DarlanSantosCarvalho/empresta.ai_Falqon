@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Papel {
+  COLABORADOR
+  GESTOR
+}
+
+enum StatusUnidade {
+  DISPONIVEL
+  EMPRESTADA
+  MANUTENCAO
+  BAIXADA
+}
+
+enum StatusEmprestimo {
+  SOLICITADO
+  APROVADO
+  RETIRADO
+  DEVOLVIDO
+  RECUSADO
+  CANCELADO
+}
+
+enum TipoChecklist {
+  RETIRADA
+  DEVOLUCAO
+}
+
+enum StatusFila {
+  AGUARDANDO
+  AVISADO
+  ATENDIDO
+  SAIU
+}
+
+model User {
+  id            String          @id @default(cuid())
+  nome          String
+  email         String          @unique
+  senhaHash     String
+  papel         Papel           @default(COLABORADOR)
+  departamento  String
+  loans         Loan[]          @relation("LoanUser")
+  aprovacoes    Loan[]          @relation("LoanAprovador")
+  waitlist      WaitlistEntry[]
+  notifications Notification[]
+  events        Event[]
+}
+
+model Category {
+  id             String          @id @default(cuid())
+  nome           String
+  slug           String          @unique
+  checklistItems ChecklistItem[]
+  equipments     Equipment[]
+}
+
+model ChecklistItem {
+  id         String   @id @default(cuid())
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  texto      String
+  ordem      Int
+
+  @@index([categoryId, ordem])
+}
+
+model Equipment {
+  id              String          @id @default(cuid())
+  categoryId      String
+  category        Category        @relation(fields: [categoryId], references: [id])
+  nome            String
+  marca           String
+  descricao       String
+  /// JSON: Record<string, string>
+  especificacoes  String          @default("{}")
+  imagemUrl       String?
+  prazoMaximoDias Int
+  ativo           Boolean         @default(true)
+  units           Unit[]
+  loans           Loan[]
+  waitlist        WaitlistEntry[]
+}
+
+model Unit {
+  id          String        @id @default(cuid())
+  equipmentId String
+  equipment   Equipment     @relation(fields: [equipmentId], references: [id])
+  patrimonio  String        @unique
+  numeroSerie String
+  status      StatusUnidade @default(DISPONIVEL)
+  conservacao String        @default("Bom")
+  observacoes String?
+  loans       Loan[]
+  events      Event[]
+
+  @@index([equipmentId, status])
+}
+
+model Loan {
+  id               String           @id @default(cuid())
+  userId           String
+  user             User             @relation("LoanUser", fields: [userId], references: [id])
+  equipmentId      String
+  equipment        Equipment        @relation(fields: [equipmentId], references: [id])
+  unitId           String?
+  unit             Unit?            @relation(fields: [unitId], references: [id])
+  dataInicio       DateTime
+  dataFim          DateTime
+  finalidade       String?
+  status           StatusEmprestimo @default(SOLICITADO)
+  motivoRecusa     String?
+  aprovadoPorId    String?
+  aprovadoPor      User?            @relation("LoanAprovador", fields: [aprovadoPorId], references: [id])
+  aprovadoEm       DateTime?
+  retiradoEm       DateTime?
+  termoAceitoEm    DateTime?
+  devolvidoEm      DateTime?
+  possuiOcorrencia Boolean          @default(false)
+  ultimoLembreteEm DateTime?
+  criadoEm         DateTime         @default(now())
+  checks           LoanCheck[]
+  events           Event[]
+
+  @@index([equipmentId, status])
+  @@index([unitId, status])
+  @@index([userId, status])
+}
+
+model LoanCheck {
+  id         String        @id @default(cuid())
+  loanId     String
+  loan       Loan          @relation(fields: [loanId], references: [id], onDelete: Cascade)
+  tipo       TipoChecklist
+  texto      String
+  conforme   Boolean
+  observacao String?
+  ordem      Int
+
+  @@index([loanId, tipo])
+}
+
+model WaitlistEntry {
+  id          String     @id @default(cuid())
+  userId      String
+  user        User       @relation(fields: [userId], references: [id])
+  equipmentId String
+  equipment   Equipment  @relation(fields: [equipmentId], references: [id])
+  status      StatusFila @default(AGUARDANDO)
+  criadoEm    DateTime   @default(now())
+  avisadoEm   DateTime?
+
+  @@index([equipmentId, status, criadoEm])
+  @@index([userId, status])
+}
+
+model Notification {
+  id       String   @id @default(cuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id])
+  tipo     String
+  titulo   String
+  mensagem String
+  link     String?
+  lida     Boolean  @default(false)
+  criadoEm DateTime @default(now())
+
+  @@index([userId, lida, criadoEm])
+}
+
+model Event {
+  id        String   @id @default(cuid())
+  tipo      String
+  loanId    String?
+  loan      Loan?    @relation(fields: [loanId], references: [id])
+  unitId    String?
+  unit      Unit?    @relation(fields: [unitId], references: [id])
+  atorId    String
+  ator      User     @relation(fields: [atorId], references: [id])
+  descricao String
+  criadoEm  DateTime @default(now())
+
+  @@index([unitId, criadoEm])
+  @@index([loanId, criadoEm])
+}
