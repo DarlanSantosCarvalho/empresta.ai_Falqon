@@ -11,10 +11,13 @@ import { exigirGestor } from "@/server/sessao";
 
 export const metadata: Metadata = { title: "Inventário" };
 
-function Contagem({ rotulo, n, classe }: { rotulo: string; n: number; classe?: string }) {
+function Contagem({ rotulo, curto, n, classe }: { rotulo: string; curto: string; n: number; classe?: string }) {
   return (
-    <span className="flex flex-col items-end">
-      <span className="text-[11px] text-muted-foreground lg:sr-only">{rotulo}</span>
+    <span className="flex flex-col items-start lg:items-end">
+      <span className="text-[11px] text-muted-foreground lg:hidden" aria-hidden>
+        {curto}
+      </span>
+      <span className="sr-only">{rotulo}:</span>
       <span className={`num text-sm font-medium ${n > 0 ? (classe ?? "") : "text-muted-foreground"}`}>{n}</span>
     </span>
   );
@@ -97,10 +100,10 @@ export default async function InventarioPage() {
                     </span>
                     <span className="hidden text-sm text-muted-foreground lg:block">{e.categoria.nome}</span>
                     <span className="grid grid-cols-4 gap-2 pl-6 lg:contents">
-                      <Contagem rotulo="Total" n={e.total} classe="text-foreground" />
-                      <Contagem rotulo="Disponíveis" n={e.disponiveis} classe="text-status-available-fg" />
-                      <Contagem rotulo="Emprestadas" n={e.emprestadas} classe="text-status-approved-fg" />
-                      <Contagem rotulo="Manutenção" n={e.manutencao} classe="text-status-requested-fg" />
+                      <Contagem rotulo="Total" curto="Total" n={e.total} classe="text-foreground" />
+                      <Contagem rotulo="Disponíveis" curto="Disp." n={e.disponiveis} classe="text-status-available-fg" />
+                      <Contagem rotulo="Emprestadas" curto="Empr." n={e.emprestadas} classe="text-status-approved-fg" />
+                      <Contagem rotulo="Manutenção" curto="Manut." n={e.manutencao} classe="text-status-requested-fg" />
                     </span>
                   </summary>
                   <div className="flex flex-col gap-3 border-t bg-surface-low px-4 py-4">

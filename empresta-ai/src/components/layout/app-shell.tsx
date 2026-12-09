@@ -75,7 +75,7 @@ export function AppShell({ usuario, contadores, children }: Props) {
 
       <div className={cn("flex min-h-dvh flex-col transition-[padding] duration-200 ease-(--ease-standard)", recolhida ? "lg:pl-16" : "lg:pl-60")}>
         {/* Top bar */}
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur-none lg:h-16 lg:px-8">
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background px-4 lg:h-16 lg:px-8">
           <div className="lg:hidden">
             <Marca />
           </div>
@@ -131,7 +131,7 @@ export function AppShell({ usuario, contadores, children }: Props) {
                   href={item.href}
                   aria-current={ativo ? "page" : undefined}
                   className={cn(
-                    "flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium transition-colors",
+                    "flex min-h-14 flex-col items-center justify-center gap-1 px-0.5 text-[10px] font-medium transition-colors min-[380px]:text-[11px]",
                     ativo ? "text-primary" : "text-muted-foreground hover:text-foreground",
                   )}
                 >

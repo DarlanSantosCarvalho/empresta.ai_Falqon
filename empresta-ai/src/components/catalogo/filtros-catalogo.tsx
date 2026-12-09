@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { Search } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
@@ -28,13 +28,9 @@ export function FiltrosCatalogo({ categorias, q, categoria, disponiveis }: Props
   const pathname = usePathname();
   const [busca, setBusca] = useState(q);
   const [, iniciar] = useTransition();
-  const primeira = useRef(true);
 
   useEffect(() => {
-    if (primeira.current) {
-      primeira.current = false;
-      return;
-    }
+    if (busca.trim() === q.trim()) return;
     const t = setTimeout(() => iniciar(() => router.replace(montarUrl(pathname, { q: busca, categoria, disponiveis }), { scroll: false })), 300);
     return () => clearTimeout(t);
     // Só a busca dispara este efeito; filtros mudam por link/switch.
